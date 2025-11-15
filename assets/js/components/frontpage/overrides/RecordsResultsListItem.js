@@ -13,8 +13,30 @@ import { Image } from "react-invenio-forms";
 import { Container, Item, Label, Icon, Grid } from "semantic-ui-react";
 
 import { AppMedia } from "@js/invenio_theme/Media";
+import { formatJalaliDateOnly } from "../../../utils/jalaliDate";
 
 const { MediaContextProvider, Media } = AppMedia;
+
+/**
+ * Convert ISO date string or date object to Jalali format
+ * @param {string|Date} dateValue - Date value to convert
+ * @returns {string} Formatted Jalali date or original value if conversion fails
+ */
+const getJalaliDate = (dateValue) => {
+  if (!dateValue) return "";
+
+  try {
+    // Handle ISO date strings
+    if (typeof dateValue === "string") {
+      const jalaliDate = formatJalaliDateOnly(dateValue);
+      return jalaliDate || dateValue;
+    }
+    return dateValue;
+  } catch (error) {
+    console.warn("Error converting date to Jalali:", error);
+    return dateValue;
+  }
+};
 
 const ResultHeader = ({
   result,
@@ -29,6 +51,8 @@ const ResultHeader = ({
 }) => {
   const uploadLink = `/records/${result.id}`;
   const communityLink = `/communities/${community?.slug}`;
+  const jalaliPublicationDate = getJalaliDate(publicationDate);
+
   return (
     <Grid className="m-0">
       <Grid.Column
@@ -57,7 +81,7 @@ const ResultHeader = ({
           </h4>
         )}
         <Label size="small" className="light-blue-background-color">
-          {publicationDate} ({version})
+          {jalaliPublicationDate} ({version})
         </Label>
         <Label size="small" className="muted-background-color ml-10">
           {resourceType}

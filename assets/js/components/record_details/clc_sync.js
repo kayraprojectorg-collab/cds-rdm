@@ -13,6 +13,7 @@ import {
 import { i18next } from "@translations/invenio_app_rdm/i18next";
 import { withCancel, http } from "react-invenio-forms";
 import { DateTime } from "luxon";
+import { formatJalaliDate } from "../../utils/jalaliDate";
 
 export class CLCSync extends Component {
   constructor(props) {
@@ -220,10 +221,7 @@ export class CLCSync extends Component {
               <>
                 <p>
                   {i18next.t("Last sync")}:{" "}
-                  {DateTime.fromISO(clcSyncRecord.last_sync).toFormat(
-                    "yyyy-MM-dd HH:mm"
-                  )}{" "}
-                  (UTC)
+                  {formatJalaliDate(clcSyncRecord.last_sync)} ({i18next.t("UTC")})
                   {this.renderCLCLink(clcSyncRecord.clc_url)}
                 </p>
                 {showSuccess && (
